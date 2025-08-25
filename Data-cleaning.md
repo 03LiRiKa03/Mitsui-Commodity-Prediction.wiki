@@ -27,3 +27,16 @@
 
 `target_pairs.csv`:
 * No missing values
+
+# Data Cleaning Summary
+
+1.**Problem:** Initial filling methods failed because some columns had missing values at the very beginning with no previous data to reference.
+
+ * **Solution:** Applied combined filling strategy - forward fill first, then backward fill for remaining gaps.
+
+
+
+2.**Problem:** Test set contained completely empty columns (US_Stock_GOLD_adj_...) with no data at all.
+
+ * **Solution:** Removed all entirely empty columns from test dataset.
+
