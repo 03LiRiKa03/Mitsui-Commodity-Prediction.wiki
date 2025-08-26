@@ -30,41 +30,12 @@
 
 # Data Cleaning Summary
 
-1. **Missing Values** (train.csv)
-* Problem: 50 missing values in each metal column due to exchange non-trading days
+1. I handled missing values in the features using `ffill().bfill()`, as they might be due to non-trading days on exchanges or simply missing data.
 
-* Solution: Applied forward fill + backward fill strategy
+1. I cleaned the test data by removing columns that were completely empty.
 
-* Result: All gaps successfully filled
+1. I merged features and targets on date_id.
 
+1. I dropped rows with missing target values.
 
-2. **Empty Columns** (test.csv)
-* Problem: Completely empty columns (US_Stock_GOLD_adj_...)
-
-* Solution: Removed all entirely empty columns
-
-* Result: Test set cleaned from useless features
-
-
-3. **Duplicate Check**
-* Problem: Potential duplicate rows or dates
-
-* Solution: Checked for full duplicates and date_id duplicates
-
-* Result: 0 duplicates found
-
-
-4. **Anomaly & Invalid Values Check**
-* Problem: Potential technical errors in data
-
-* Solution: Checked for negative prices, zero values, constant values, extreme large numbers
-
-* Result: 0 technical errors found. All metal prices in realistic ranges:
-
-1. Aluminum: 1,462.0 - 3,849.0
-
-1. Copper: 4,630.0 - 10,889.0
-
-1. Lead: 1,585.5 - 2,681.0
-
-1. Zinc: 1,815.5 - 4,498.5
+1. I separated X (features) and Y (targets) for further modeling.
